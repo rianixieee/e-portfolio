@@ -12,16 +12,13 @@
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
             min-height: 100vh;
             overflow-x: hidden;
-            cursor: none; /* For mouse trail */
+            cursor: none;
         }
-
-        /* Mouse Cursor */
         .cursor {
             position: fixed;
             width: 20px;
@@ -32,8 +29,6 @@
             z-index: 9999;
             transition: transform 0.1s ease;
         }
-
-        /* Multiple Floating Elements */
         .hearts {
             position: fixed;
             top: 0;
@@ -43,21 +38,18 @@
             pointer-events: none;
             z-index: 1;
         }
-
         .heart {
             position: absolute;
             color: #ff69b4;
             font-size: 20px;
             animation: float 6s infinite linear;
         }
-
         .star {
             position: absolute;
             color: #ffd700;
             font-size: 18px;
             animation: floatStar 8s infinite linear;
         }
-
         .mouse-heart {
             position: fixed;
             pointer-events: none;
@@ -66,27 +58,22 @@
             color: #ff69b4;
             animation: mouseFloat 2s ease-out forwards;
         }
-
         @keyframes float {
             0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
             10% { opacity: 1; }
             90% { opacity: 1; }
             100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
         }
-
         @keyframes floatStar {
             0% { transform: translateY(100vh) rotate(0deg) scale(0); opacity: 0; }
             15% { opacity: 1; scale(1); }
             85% { opacity: 1; }
             100% { transform: translateY(-100px) rotate(720deg) scale(0); opacity: 0; }
         }
-
         @keyframes mouseFloat {
             0% { opacity: 1; transform: scale(1) translateY(0); }
             100% { opacity: 0; transform: scale(0) translateY(-50px); }
         }
-
-        /* Header */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -94,12 +81,10 @@
             position: relative;
             z-index: 10;
         }
-
         header {
             text-align: center;
             padding: 40px 0;
         }
-
         .profile-pic {
             width: 200px;
             height: 200px;
@@ -110,11 +95,9 @@
             margin-bottom: 20px;
             transition: transform 0.3s ease;
         }
-
         .profile-pic:hover {
             transform: scale(1.05);
         }
-
         h1 {
             font-size: 3.5em;
             background: linear-gradient(45deg, #ff6b9d, #c44569);
@@ -123,15 +106,12 @@
             margin-bottom: 10px;
             font-weight: 700;
         }
-
         .subtitle {
             font-size: 1.5em;
             color: #ff69b4;
             font-weight: 300;
             margin-bottom: 30px;
         }
-
-        /* Navigation */
         .nav-buttons {
             display: flex;
             justify-content: center;
@@ -139,7 +119,6 @@
             flex-wrap: wrap;
             margin-bottom: 50px;
         }
-
         .nav-btn {
             background: rgba(255, 255, 255, 0.9);
             border: none;
@@ -152,20 +131,16 @@
             transition: all 0.3s ease;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
-
         .nav-btn:hover {
             background: #ff69b4;
             color: white;
             transform: translateY(-5px);
             box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
         }
-
         .nav-btn.active {
             background: #ff1493;
             color: white;
         }
-
-        /* Sections */
         section {
             display: none;
             background: rgba(255, 255, 255, 0.95);
@@ -176,23 +151,14 @@
             box-shadow: 0 25px 50px rgba(0,0,0,0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
-
         section.active {
             display: block;
             animation: slideIn 0.6s ease-out;
         }
-
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
         h2 {
             font-size: 2.5em;
             color: #ff6b9d;
@@ -200,16 +166,13 @@
             margin-bottom: 40px;
             font-weight: 600;
         }
-
-        /* About */
         .about-content {
             display: grid;
             grid-template-columns: 1fr 1.5fr;
             gap: 50px;
             align-items: center;
         }
-
-       .about-pic {
+        .about-pic {
             width: 100%;
             border-radius: 20px;
         }
@@ -218,19 +181,15 @@
             text-align: justify;
             justify-content: space-between;
         }
-
         .about-content p {
             line-height: 1.8;
             margin-bottom: 20px;
         }
-
-        /* Skills */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px;
         }
-
         .skill-card {
             background: linear-gradient(135deg, #ffeef2, #fff);
             padding: 30px;
@@ -239,210 +198,209 @@
             box-shadow: 0 15px 30px rgba(0,0,0,0.1);
             transition: transform 0.3s ease;
         }
-
         .skill-card:hover {
             transform: translateY(-10px);
         }
-
         .skill-icon {
             font-size: 3em;
             color: #ff69b4;
             margin-bottom: 20px;
         }
-
-    .milestone-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 30px;
-}
-
-/* MAGIC CSS - Works sa LAHAT ng descriptions */
-.milestone-description {
-    text-align: justify !important;
-    line-height: 1.7 !important;
-    font-size: 1em !important;
-    color: #555 !important;
-    text-justify: inter-word !important;
-    hyphens: auto !important;
-    margin: 0 0 15px 0 !important;
-    padding: 0 10px !important;
-}
-
-/* Backup para sa existing IDs mo */
-#milestone1Desc,
-#milestone2Desc,
-#milestone3Desc,
-#milestone4Desc,
-#milestone5Desc,
-#milestone6Desc,
-#milestone7Desc,
-#milestone8Desc,
-#milestone9Desc,
-#milestone10Desc,
-#milestone11Desc {
-    text-align: justify !important;
-    line-height: 1.7 !important;
-}
-
-/* Title stays centered */
-.milestone-title {
-    text-align: center !important;
-}
-
-.milestone-card {
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-    transition: all 0.4s ease;
-    background: #e39ba7 !important;
-    border-radius: 15px;
-    padding: 20px;
-    cursor: pointer;
-    position: relative;
-}
-
-.milestone-card:hover {
-    background: rgba(225, 149, 162, 0.8);
-    transform: translateY(-10px) scale(1.05);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.2);
-}
-
-.milestone-inner-box {
-    max-height: 200px; /* Initial height */
-    overflow: hidden;
-    transition: all 0.4s ease;
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 10px;
-    padding: 20px;
-    position: relative;
-}
-
-.milestone-card:hover .milestone-inner-box {
-    max-height: 600px; /* Expanded height */
-    padding: 30px;
-}
-
-.milestone-img {
-    width: 100%;
-    height: 200px; /* Smaller initial image */
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    transition: all 0.4s ease;
-}
-
-
-.milestone-card:hover .milestone-img {
-    height: 300px; /* Larger image on hover */
-    transform: scale(1.05);
-}
-
-.milestone-card:hover .milestone-content {
-    opacity: 1;
-}
-
-.expand-icon {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    font-size: 1.5em;
-    color: #ff6b9d;
-    transition: transform 0.4s ease;
-}
-
-.milestone-card:hover .expand-icon {
-    transform: rotate(180deg);
-}
-
- #reflection {
-    background: transparent;
-    padding: 60px 20px;
-    text-align: center;
-}
-
-#reflection h2 {
-    font-size: 2.5rem;
-    margin-bottom: 40px;
-    color: #ff6b9d;
-}
-
-.reflection-container {
-    width: 400px;        /* Medyo larger para sa text */
-    height: 500px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-}
-
-.reflection-item {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    cursor: pointer;
-}
-
-.reflection-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.reflection-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.85);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.reflection-item:hover .reflection-overlay {
-    opacity: 1;
-}
-
-.reflection-text {
-    color: white;
-    padding: 30px;
-    max-width: 90%;
-    max-height: 90%;
-    overflow-y: auto;
-    font-size: 16px;
-    line-height: 1.6;
-    text-align: left;
-}
-
-.reflection-text p {
-    margin: 0;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-    .reflection-container {
-        width: 95vw;
-        height: 60vh;
-    }
-    
-    #reflection h2 {
-        font-size: 2rem;
-    }
-    
-    .reflection-text {
-        font-size: 14px;
-        padding: 20px;
-    }
-}
-
-
-        /* Responsive */
+        .milestone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .milestone-description {
+            text-align: justify !important;
+            line-height: 1.7 !important;
+            font-size: 1em !important;
+            color: #555 !important;
+            text-justify: inter-word !important;
+            hyphens: auto !important;
+            margin: 0 0 15px 0 !important;
+            padding: 0 10px !important;
+        }
+        #milestone1Desc,
+        #milestone2Desc,
+        #milestone3Desc,
+        #milestone4Desc,
+        #milestone5Desc,
+        #milestone6Desc,
+        #milestone7Desc,
+        #milestone8Desc,
+        #milestone9Desc,
+        #milestone10Desc,
+        #milestone11Desc {
+            text-align: justify !important;
+            line-height: 1.7 !important;
+        }
+        .milestone-title {
+            text-align: center !important;
+        }
+        .milestone-card {
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #e39ba7 !important;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+        .milestone-card:hover {
+            background: rgba(225, 149, 162, 0.8);
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+        .milestone-inner-box {
+            max-height: 200px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+        }
+        .milestone-card:hover .milestone-inner-box {
+            max-height: 600px;
+            padding: 30px;
+        }
+        .milestone-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+        }
+        .milestone-card:hover .milestone-img {
+            height: 300px;
+            transform: scale(1.05);
+        }
+        .milestone-card:hover .milestone-content {
+            opacity: 1;
+        }
+        .expand-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+            color: #ff6b9d;
+            transition: transform 0.4s ease;
+        }
+        .milestone-card:hover .expand-icon {
+            transform: rotate(180deg);
+        }
+        #reflection {
+            background: transparent;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        #reflection h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #ff6b9d;
+        }
+        .reflection-container {
+            width: 400px;
+            height: 500px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+        .reflection-item {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        .reflection-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .reflection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .reflection-item:hover .reflection-overlay {
+            opacity: 1;
+        }
+        .reflection-text {
+            color: white;
+            padding: 30px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: left;
+        }
+        .reflection-text p {
+            margin: 0;
+        }
+        /* === BAGONG DAGDAG LANG PARA SA FIRST YEAR / SECOND YEAR === */
+        /* Ginaya lang yung itsura ng dating h2 para sa subtitle sa loob ng year */
+        .year-subtitle {
+            font-size: 2.5em;
+            color: #ff6b9d;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        .year-block {
+            margin-bottom: 60px;
+        }
+        .year-block:last-child {
+            margin-bottom: 0;
+        }
+        /* Same style ng dating #reflection, pero para sa loob ng First Year / Second Year */
+        .year-reflection {
+            background: transparent;
+            padding: 10px 20px 10px;
+            text-align: center;
+        }
+        .placeholder-note {
+            text-align: center;
+            color: #888;
+            line-height: 1.7;
+            padding: 20px;
+            border: 2px dashed #ffb6c9;
+            border-radius: 15px;
+            background: #fff5f7;
+            margin-top: 10px;
+        }
+        @media (max-width: 768px) {
+            .reflection-container {
+                width: 95vw;
+                height: 60vh;
+            }
+            #reflection h2 {
+                font-size: 2rem;
+            }
+            .reflection-text {
+                font-size: 14px;
+                padding: 20px;
+            }
+            .year-subtitle {
+                font-size: 2rem;
+            }
+        }
         @media (max-width: 768px) {
             h1 { font-size: 2.5em; }
             .about-content { grid-template-columns: 1fr; }
@@ -452,371 +410,386 @@
     </style>
 </head>
 <body>
-    <!-- Custom Cursor -->
     <div class="cursor" id="cursor"></div>
-
-    <!-- Floating Elements Container -->
     <div class="hearts" id="hearts"></div>
-
     <div class="container">
-        <!-- Header -->
         <header>
             <img src="rawr.jpg" alt="Your Photo" class="profile-pic" id="profilePic">
             <h1 id="name">rianixiee</h1>
-            <!--<p class="subtitle" id="title">Creative Developer & Designer</p>-->
-            
             <div class="nav-buttons">
                 <button class="nav-btn active" onclick="showSection('about')">About</button>
                 <button class="nav-btn" onclick="showSection('skills')">Skills</button>
-                <button class="nav-btn" onclick="showSection('milestone')">Milestone</button>
-                <button class="nav-btn" onclick="showSection('reflection')">Reflection</button>
+                <button class="nav-btn" onclick="showSection('first-year')">First Year</button>
+                <button class="nav-btn" onclick="showSection('second-year')">Second Year</button>
             </div>
         </header>
+        <!-- About Section - WALANG BINAGO -->
+        <section id="about" class="active">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <img src="ria.png" alt="About Photo" class="about-pic" id="aboutPic">
+                <div>
+                    <p id="aboutText">
+                        Hi, I'm Stephanie, currently enrolled at
+                        <strong id="university">Rizal Technological University</strong>.
+                        I believe that every success is built through failure and continuous learning.
+                        I am a passionate student who enjoys
+                        <strong id="hobbies">editing, photography, doodling/drawing, and storytelling</strong>.
+                        I am currently exploring and developing my skills in programming and the field of technology.
+                    </p>
+                    <p id="portfolioText">
+                        This portfolio is more than just a collection of projects and outputs.
+                        It is a reflection of my journey, growth, and passion as a student and future Computer Engineer.
+                        Behind every work presented here are countless hours of learning, experimenting, overcoming challenges,
+                        and pushing myself beyond my limits.
+                        <br><br>
+                        As someone who enjoys exploring creativity through technology, storytelling, editing, and visual design,
+                        I believe that learning becomes more meaningful when passion and purpose come together.
+                        This portfolio serves as a space where my ideas, experiences, and skills connect — showing both who I am today
+                        and the professional I aspire to become in the future.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Skills Section - WALANG BINAGO -->
+        <section id="skills">
+            <h2></i> My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-cut"></i></div>
+                    <h3>Editing</h3>
+                    <p>Creating polished videos and visuals</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-camera"></i></div>
+                    <h3>Photography</h3>
+                    <p>Capturing stunning moments</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-pencil-alt"></i></div>
+                    <h3>Doodling/Drawing</h3>
+                    <p>Bringing ideas to life through sketches</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Storytelling</h3>
+                    <p>Crafting stories born in my mind</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-brush"></i></div>
+                    <h3>DIY Crafting</h3>
+                    <p>Creating handmade and crafts</p>
+                </div>
+            </div>
+        </section>
 
-        <!-- About Section -->
-       <section id="about" class="active">
-    <h2>About Me</h2>
+        <!-- ================= FIRST YEAR ================= -->
+        <!-- Dati: Milestone section + Reflection section -->
+        <!-- Ngayon: iisang First Year section na may Milestone + Reflection sa loob -->
+        <section id="first-year">
+            <h2>First Year</h2>
 
-    <div class="about-content">
-        <img src="ria.png" alt="About Photo" class="about-pic" id="aboutPic">
+            <!-- FIRST YEAR - MILESTONE -->
+            <div class="year-block">
+                <h3 class="year-subtitle">Learning Materials</h3>
+                <div class="milestone-grid">
+                    <div class="milestone-card">
+                        <img src="first .png" alt="Milestone 1" class="milestone-img" id="milestone1">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone1Title">Our First Class and Setting Up Our Coding Environment</h3>
+                            <p id="milestone1Desc">During our first meeting with our professor, she discussed all the important things we needed to
+                                know about the course. She explained the class policies, course syllabus, grading system, and how our classes
+                                would be conducted every Friday. She also introduced our final project, which gave us an idea of what to expect throughout the semester.
+                                <br><br>
+                                Aside from that, she asked us to download and set up our own coding environment on our desktops or laptops, especially for online classes.
+                                This would help us practice coding and complete activities more easily at home. For my setup, I used Visual Studio Code as my main coding tool.
+                                This first meeting helped me become more familiar with the course and prepared me for the activities and projects that we will be doing in class.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="second.png" alt="Milestone 2" class="milestone-img" id="milestone2">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone2Title">First Online Learning Experience</h3>
+                            <p id="milestone2Desc">During this session, we had our first online class after our section decided that our classes every Friday would be
+                                 conducted virtually. Before the meeting, our professor sent instructions through Gmail on how to create an account in eRTU.
+                                 During the virtual class, she explained the purpose of the platform and introduced the different course sections available there.
+                                She also guided us through the tasks and requirements that we needed to accomplish in order to continue and access the succeeding activities.
+                                On this day, our professor discussed our lesson and gave us the freedom to choose our own group members for the UML activity that we would work on together.
+                                At first, I felt a little confused about how to do the task, but by listening carefully during the discussion, I gradually understood what we needed to accomplish.
+                                <br><br>
+                                To further improve my understanding, I watched tutorial videos on YouTube and read the manual provided in our eRTU account. This experience was exciting because
+                                 I gained new knowledge about Object-Oriented Programming (OOP). I am also thankful to our professor for her clear explanations and well-discussed lessons,
+                                  which made learning easier and more enjoyable.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="third.png" alt="Milestone 3" class="milestone-img" id="milestone3">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone3Title">Completing Chapter 1 and Improving Our UML Project</h3>
+                            <p id="milestone3Desc">Before Chapter 1 ended, our professor checked our UML diagrams during our virtual class. She explained the parts that needed to be
+                             corrected and discussed what improvements we should make. Her feedback helped us better understand how to create a proper UML diagram.
+                            After the discussion, our group brainstormed ideas and first drafted our UML on paper. We also watched tutorials and used Canva to collaborate
+                            more easily. Once we finished, we submitted our work through our eRTU accounts. After that, I completed the first laboratory task given by our professor.
+                            I felt happy and proud because I received a score of 95 on my laboratory task and 98 on our UML activity. At the end of Chapter 1, I learned the
+                            importance of accepting mistakes, improving through feedback, and collaborating with others.</p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="fourth.png" alt="Milestone 4" class="milestone-img" id="milestone4">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone4Title">Face-to-Face Lecture and First Quiz in Chapter 2</h3>
+                            <p id="milestone4Desc">In our face-to-face class, I listened to our professor’s lecture about constants and identifiers.
+                                The topic caught my interest because I wanted to understand how logic works in programming.
+                                However, there were moments when I struggled to keep up, as some parts were difficult for me to immediately grasp.
+                                While the discussion was ongoing, my thoughts felt overwhelmed with different ideas and questions, which made it hard for me to focus fully.
+                                As a student, when I encounter something I do not understand, it often branches into more confusion,which affects my concentration.
+                                Despite this, I did my best to stay on track by taking notes and following the discussion as much as I could.
+                                <br><br>
+                                After the lecture, our professor announced that there would be a quiz. I felt nervous because I still had unanswered questions in my mind.
+                                I was also hesitant to ask questions during the discussion because I felt shy at that moment. As a result, I became confused during the
+                                quiz and misunderstood some parts of it, which led me to only getting 2 points. Even though the result was not what I hoped for,
+                                I still consider it a learning experience. After class, I took a photo of the correct answers written on the whiteboard so I could
+                                review and study them later. This experience taught me the importance of asking questions when needed and being more
+                                confident in clarifying topics I do not fully understand.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="fifth.png" alt="Milestone 5" class="milestone-img" id="milestone5">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone5Title">Practice Task in Chapter 2</h3>
+                            <p id="milestone5Desc">I was able to complete all the practice tasks in Chapter 2. At first, I found it difficult because
+                                I do not have my own laptop or desktop at home for coding. Because of this, I had to go to my grandmothers house and
+                                borrow my uncles computer in order to finish and submit all the activities.
+                                <br><br>
+                                Since my access was limited, I had difficulty practicing consistently. Even though I studied and coded carefully,
+                                I tend to forget what I learned when I stop for a few days. To help myself improve, I started taking notes and downloaded
+                                an application on my tablet to continue learning Java. Despite the challenges, I did my best to complete all tasks and continue
+                                learning with the resources I have.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="six.png" alt="Milestone 6" class="milestone-img" id="milestone6">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone6Title">Second Quiz in OOP</h3>
+                            <p id="milestone6Desc">Before Chapter 2 ended, we had our second quiz in OOP. Before the quiz, I reviewed seriously using the
+                                materials provided in our eRTU account. My friends and I even made our own reviewer to help us study.
+                                However, when the quiz started, most of the questions were different from what I reviewed. The quiz required us to write codes,
+                                and I suddenly forgot some of the concepts because I was not able to practice them enough. I only answered based on the knowledge
+                                I could still remember at that moment.
+                                <br><br>
+                                Even though I struggled, this experience taught me that programming is not only about memorizing codes but also about understanding
+                                how they work. I also realized the importance of continuous practice so the lessons can stay in my memory longer.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="seven.png" alt="Milestone 7" class="milestone-img" id="milestone7">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone7Title">Chapter 3 Lecture and Mistakes</h3>
+                            <p id="milestone7Desc">For our Chapter 3 milestone, we had a virtual meeting where our professor discussed input and output statements.
+                                While listening to the lecture, I took notes to remember the important points she discussed.
+                                At that time, my uncle’s computer was broken and still needed to be repaired, so I was unable to use a computer at home. Because of this,
+                                I completed the task using my tablet through a coding application I downloaded.
+                                When we had our face-to-face class and needed to code again in the laboratory, I used the laboratory monitor to take pictures and send them to eRTU.
+                                Looking back, I realized that I should have used my tablet as a monitor.
+                                Even though it was a mistake, I accepted it as part of my learning experience. This situation taught me to become more responsible, prepared,
+                                and resourceful as a college student.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="eleven.png" alt="Milestone 8" class="milestone-img" id="milestone8">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone8Title">Chapter 4 Practice Tasks and Learning from Mistakes</h3>
+                            <p id="milestone8Desc">I was able to complete and submit all the practice tasks in our eRTU account, especially the Elevator with Multiple Passenger activity.
+                                When we had our face-to-face class, we were asked to code again in the laboratory. I asked my professor to check my work, and although the program was
+                                functioning, she pointed out that I forgot an important part. She explained that the numbers should be arranged in order first, which required the use of an array.
+                                <br><br>
+                                After asking for clarification, I revised my code and used an array to make the program work correctly. Eventually, I was able to fix and complete it properly
+                                in the laboratory. However, I realized that the version I submitted in eRTU was still the incorrect one because it did not contain the array. Unfortunately,
+                                I was no longer able to update it since the deadline had already passed. Through this experience, I learned the importance of trusting my ideas, reviewing my
+                                work carefully, and checking every detail before submitting my activities.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="eighth.png" alt="Milestone 9" class="milestone-img" id="milestone9">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone9Title">Balancing Responsibilities and Taking the Third Quiz</h3>
+                            <p id="milestone9Desc">
+                                We had our third quiz, and unfortunately, I did not have enough time to review because I had many tasks from different courses and was also helping my aunt.
+                                Even so, I told myself to accept the situation and just do my best. At first, I thought I would not be able to answer any of the questions, but thankfully,
+                                I still remembered some of the lessons. I believe I could have scored higher if I had not rushed while answering. Because of the limited time, I hurried while
+                                reading the questions, which affected my performance. Still, I felt happy and relieved because I got 5 out of 10. After the quiz, I reviewed the questions
+                                again to understand my mistakes better. Then, our professor continued the discussion and gave another lecture.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="nine.png" alt="Milestone 10" class="milestone-img" id="milestone10">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone10Title">Bringing Everything Together</h3>
+                            <p id="milestone10Desc">Chapter 5 became my favorite part of the lesson because I slowly started to understand the concepts more clearly.
+                                I especially enjoyed the activities given by our professor, particularly the creation of the order form system. For me, it was exciting
+                                because we were finally able to combine all the classes into one project, such as the shirt, customer, payment, and order form classes.
+                                I really enjoyed using classes and applying UML modeling to organize our system properly. After creating each part, I combined and connected
+                                everything into one complete order form program. Our professor also encouraged us to use arrays and look for sample order form systems online for
+                                reference. Because of this, I created a plan, designed a UML diagram, and carefully coded the project.
+                                <br><br>
+                                I was also very happy because I finally had my own laptop that I could use for coding. My father gave me his old laptop after buying a new one for his work.
+                                I felt truly thankful because I could finally explore and practice coding anytime without needing to go to my grandmothers house just to borrow my uncles computer.
+                                This experience helped me appreciate how programming concepts work together to create a complete and organized system while also motivating me to continue improving my skills.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <img src="twelve.png" alt="Milestone 11" class="milestone-img" id="milestone11">
+                        <div class="milestone-content">
+                            <h3 class="milestone-title" id="milestone11Title">Final Milestone: Creating My e-Portfolio</h3>
+                            <p id="milestone11Desc">
+                                The last and final part of the journey was creating the digital portfolio. This was the most exciting part for me because our professor gave us time to design and complete our e-portfolio.
+                                I really put effort into this project and spent several days working on it. I brainstormed ideas, made a plan, sketched layouts, watched tutorials, and read articles online to gain more
+                                understanding. I wanted to explore how to create a website, even a simple one, and I was able to do it. I created my very own website for my e-portfolio. Along the way, I also used AI
+                                as a guide whenever I got confused or needed help understanding certain parts.
+                                <br><br>
+                                Overall, this experience helped me improve my creativity, problem-solving skills, and confidence in building something on my own.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <div>
-            <p id="aboutText">
-                Hi, I'm Stephanie, currently enrolled at 
-                <strong id="university">Rizal Technological University</strong>. 
-                I believe that every success is built through failure and continuous learning. 
-                I am a passionate student who enjoys 
-                <strong id="hobbies">
-                    editing, photography, doodling/drawing, and storytelling
-                </strong>. 
-                I am currently exploring and developing my skills in programming and the field of technology.
-            </p>
-
-            <p id="portfolioText">
-                This portfolio is more than just a collection of projects and outputs. 
-                It is a reflection of my journey, growth, and passion as a student and future Computer Engineer. 
-                Behind every work presented here are countless hours of learning, experimenting, overcoming challenges, 
-                and pushing myself beyond my limits.
-                <br><br>
-                As someone who enjoys exploring creativity through technology, storytelling, editing, and visual design, 
-                I believe that learning becomes more meaningful when passion and purpose come together. 
-                This portfolio serves as a space where my ideas, experiences, and skills connect — showing both who I am today 
-                and the professional I aspire to become in the future.
-            </p>
-        </div>
-    </div>
-</section>
-
-
-       <!-- Skills Section -->
-<section id="skills">
-    <h2></i> My Skills</h2>
-    <div class="skills-grid">
-        <div class="skill-card">
-            <div class="skill-icon"><i class="fas fa-cut"></i></div>
-            <h3>Editing</h3>
-            <p>Creating polished videos and visuals</p>
-        </div>
-        <div class="skill-card">
-            <div class="skill-icon"><i class="fas fa-camera"></i></div>
-            <h3>Photography</h3>
-            <p>Capturing stunning moments</p>
-        </div>
-        <div class="skill-card">
-            <div class="skill-icon"><i class="fas fa-pencil-alt"></i></div>
-            <h3>Doodling/Drawing</h3>
-            <p>Bringing ideas to life through sketches</p>
-        </div>
-        <div class="skill-card">
-            <div class="skill-icon"><i class="fas fa-book-open"></i></div>
-            <h3>Storytelling</h3>
-            <p>Crafting stories born in my mind</p>
-        </div>
-        <div class="skill-card">
-            <div class="skill-icon"><i class="fas fa-brush"></i></div>
-            <h3>DIY Crafting</h3>
-            <p>Creating handmade and crafts</p>
-        </div>
-    </div>
-</section>
-
-        <!-- milestone Section -->
-        <section id="milestone">
-            <h2></i>Learning Materials</h2>
-            <div class="milestone-grid">
-                <div class="milestone-card">
-                    <img src="first .png" alt="Milestone 1" class="milestone-img" id="milestone1">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone1Title">Our First Class and Setting Up Our Coding Environment</h3>
-                        <p id="milestone1Desc">During our first meeting with our professor, she discussed all the important things we needed to 
-                            know about the course. She explained the class policies, course syllabus, grading system, and how our classes 
-                            would be conducted every Friday. She also introduced our final project, which gave us an idea of what to expect throughout the semester.
-                            <br><br>
-                            Aside from that, she asked us to download and set up our own coding environment on our desktops or laptops, especially for online classes. 
-                            This would help us practice coding and complete activities more easily at home. For my setup, I used Visual Studio Code as my main coding tool.
-                            This first meeting helped me become more familiar with the course and prepared me for the activities and projects that we will be doing in class.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="second.png" alt="Milestone 2" class="milestone-img" id="milestone2">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone2Title">First Online Learning Experience</h3>
-                        <p id="milestone2Desc">During this session, we had our first online class after our section decided that our classes every Friday would be
-                             conducted virtually. Before the meeting, our professor sent instructions through Gmail on how to create an account in eRTU.
-                             During the virtual class, she explained the purpose of the platform and introduced the different course sections available there.
-                            She also guided us through the tasks and requirements that we needed to accomplish in order to continue and access the succeeding activities.
-                            On this day, our professor discussed our lesson and gave us the freedom to choose our own group members for the UML activity that we would work on together.
-                            At first, I felt a little confused about how to do the task, but by listening carefully during the discussion, I gradually understood what we needed to accomplish.
-                            <br><br>
-                            To further improve my understanding, I watched tutorial videos on YouTube and read the manual provided in our eRTU account. This experience was exciting because
-                             I gained new knowledge about Object-Oriented Programming (OOP). I am also thankful to our professor for her clear explanations and well-discussed lessons,
-                              which made learning easier and more enjoyable.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="third.png" alt="Milestone 3" class="milestone-img" id="milestone3">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone3Title">Completing Chapter 1 and Improving Our UML Project</h3>
-                        <p id="milestone3Desc">Before Chapter 1 ended, our professor checked our UML diagrams during our virtual class. She explained the parts that needed to be
-                         corrected and discussed what improvements we should make. Her feedback helped us better understand how to create a proper UML diagram. 
-                        After the discussion, our group brainstormed ideas and first drafted our UML on paper. We also watched tutorials and used Canva to collaborate 
-                        more easily. Once we finished, we submitted our work through our eRTU accounts. After that, I completed the first laboratory task given by our professor. 
-                        I felt happy and proud because I received a score of 95 on my laboratory task and 98 on our UML activity. At the end of Chapter 1, I learned the 
-                        importance of accepting mistakes, improving through feedback, and collaborating with others.</p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="fourth.png" alt="Milestone 4" class="milestone-img" id="milestone4">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone4Title">Face-to-Face Lecture and First Quiz in Chapter 2</h3>
-                        <p id="milestone4Desc">In our face-to-face class, I listened to our professor’s lecture about constants and identifiers. 
-                            The topic caught my interest because I wanted to understand how logic works in programming.
-                            However, there were moments when I struggled to keep up, as some parts were difficult for me to immediately grasp.
-                            While the discussion was ongoing, my thoughts felt overwhelmed with different ideas and questions, which made it hard for me to focus fully.
-                            As a student, when I encounter something I do not understand, it often branches into more confusion,which affects my concentration. 
-                            Despite this, I did my best to stay on track by taking notes and following the discussion as much as I could. 
-                            <br><br>
-                            After the lecture, our professor announced that there would be a quiz. I felt nervous because I still had unanswered questions in my mind.
-                            I was also hesitant to ask questions during the discussion because I felt shy at that moment. As a result, I became confused during the 
-                            quiz and misunderstood some parts of it, which led me to only getting 2 points. Even though the result was not what I hoped for, 
-                            I still consider it a learning experience. After class, I took a photo of the correct answers written on the whiteboard so I could 
-                            review and study them later. This experience taught me the importance of asking questions when needed and being more 
-                            confident in clarifying topics I do not fully understand.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="fifth.png" alt="Milestone 5" class="milestone-img" id="milestone5">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone5Title">Practice Task in Chapter 2</h3>
-                        <p id="milestone5Desc">I was able to complete all the practice tasks in Chapter 2. At first, I found it difficult because 
-                            I do not have my own laptop or desktop at home for coding. Because of this, I had to go to my grandmothers house and 
-                            borrow my uncles computer in order to finish and submit all the activities. 
-                            <br><br>
-                            Since my access was limited, I had difficulty practicing consistently. Even though I studied and coded carefully,
-                            I tend to forget what I learned when I stop for a few days. To help myself improve, I started taking notes and downloaded 
-                            an application on my tablet to continue learning Java. Despite the challenges, I did my best to complete all tasks and continue 
-                            learning with the resources I have.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="six.png" alt="Milestone 6" class="milestone-img" id="milestone6">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone6Title">Second Quiz in OOP</h3>
-                        <p id="milestone6Desc">Before Chapter 2 ended, we had our second quiz in OOP. Before the quiz, I reviewed seriously using the 
-                            materials provided in our eRTU account. My friends and I even made our own reviewer to help us study.
-                            However, when the quiz started, most of the questions were different from what I reviewed. The quiz required us to write codes, 
-                            and I suddenly forgot some of the concepts because I was not able to practice them enough. I only answered based on the knowledge 
-                            I could still remember at that moment.
-                            <br><br>
-                            Even though I struggled, this experience taught me that programming is not only about memorizing codes but also about understanding 
-                            how they work. I also realized the importance of continuous practice so the lessons can stay in my memory longer.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                 <div class="milestone-card">
-                    <img src="seven.png" alt="Milestone 7" class="milestone-img" id="milestone7">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone7Title">Chapter 3 Lecture and Mistakes</h3>
-                        <p id="milestone7Desc">For our Chapter 3 milestone, we had a virtual meeting where our professor discussed input and output statements. 
-                            While listening to the lecture, I took notes to remember the important points she discussed. 
-                            At that time, my uncle’s computer was broken and still needed to be repaired, so I was unable to use a computer at home. Because of this, 
-                            I completed the task using my tablet through a coding application I downloaded.
-                            When we had our face-to-face class and needed to code again in the laboratory, I used the laboratory monitor to take pictures and send them to eRTU. 
-                            Looking back, I realized that I should have used my tablet as a monitor.
-                            Even though it was a mistake, I accepted it as part of my learning experience. This situation taught me to become more responsible, prepared, 
-                            and resourceful as a college student.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="eleven.png" alt="Milestone 8" class="milestone-img" id="milestone8">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone8Title">Chapter 4 Practice Tasks and Learning from Mistakes</h3>
-                        <p id="milestone8Desc">I was able to complete and submit all the practice tasks in our eRTU account, especially the Elevator with Multiple Passenger activity. 
-                            When we had our face-to-face class, we were asked to code again in the laboratory. I asked my professor to check my work, and although the program was 
-                            functioning, she pointed out that I forgot an important part. She explained that the numbers should be arranged in order first, which required the use of an array.
-                            <br><br>
-                            After asking for clarification, I revised my code and used an array to make the program work correctly. Eventually, I was able to fix and complete it properly 
-                            in the laboratory. However, I realized that the version I submitted in eRTU was still the incorrect one because it did not contain the array. Unfortunately, 
-                            I was no longer able to update it since the deadline had already passed. Through this experience, I learned the importance of trusting my ideas, reviewing my 
-                            work carefully, and checking every detail before submitting my activities.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="eighth.png" alt="Milestone 9" class="milestone-img" id="milestone9">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone9Title">Balancing Responsibilities and Taking the Third Quiz</h3>
-                        <p id="milestone9Desc">
-                            We had our third quiz, and unfortunately, I did not have enough time to review because I had many tasks from different courses and was also helping my aunt. 
-                            Even so, I told myself to accept the situation and just do my best. At first, I thought I would not be able to answer any of the questions, but thankfully, 
-                            I still remembered some of the lessons. I believe I could have scored higher if I had not rushed while answering. Because of the limited time, I hurried while 
-                            reading the questions, which affected my performance. Still, I felt happy and relieved because I got 5 out of 10. After the quiz, I reviewed the questions 
-                            again to understand my mistakes better. Then, our professor continued the discussion and gave another lecture.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="nine.png" alt="Milestone 10" class="milestone-img" id="milestone10">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone10Title">Bringing Everything Together</h3>
-                        <p id="milestone10Desc">Chapter 5 became my favorite part of the lesson because I slowly started to understand the concepts more clearly. 
-                            I especially enjoyed the activities given by our professor, particularly the creation of the order form system. For me, it was exciting 
-                            because we were finally able to combine all the classes into one project, such as the shirt, customer, payment, and order form classes. 
-                            I really enjoyed using classes and applying UML modeling to organize our system properly. After creating each part, I combined and connected 
-                            everything into one complete order form program. Our professor also encouraged us to use arrays and look for sample order form systems online for 
-                            reference. Because of this, I created a plan, designed a UML diagram, and carefully coded the project.
-                            <br><br>
-                            I was also very happy because I finally had my own laptop that I could use for coding. My father gave me his old laptop after buying a new one for his work. 
-                            I felt truly thankful because I could finally explore and practice coding anytime without needing to go to my grandmothers house just to borrow my uncles computer. 
-                            This experience helped me appreciate how programming concepts work together to create a complete and organized system while also motivating me to continue improving my skills.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
-                    </div>
-                </div>
-                <div class="milestone-card">
-                    <img src="twelve.png" alt="Milestone 11" class="milestone-img" id="milestone11">
-                    <div class="milestone-content">
-                        <h3 class="milestone-title" id="milestone11Title">Final Milestone: Creating My e-Portfolio</h3>
-                        <p id="milestone11Desc">
-                            The last and final part of the journey was creating the digital portfolio. This was the most exciting part for me because our professor gave us time to design and complete our e-portfolio. 
-                            I really put effort into this project and spent several days working on it. I brainstormed ideas, made a plan, sketched layouts, watched tutorials, and read articles online to gain more 
-                            understanding. I wanted to explore how to create a website, even a simple one, and I was able to do it. I created my very own website for my e-portfolio. Along the way, I also used AI 
-                            as a guide whenever I got confused or needed help understanding certain parts. 
-                            <br><br>
-                            Overall, this experience helped me improve my creativity, problem-solving skills, and confidence in building something on my own.
-                        </p>
-                        <!-- <a href="#" class="nav-btn" style="font-size: 0.9em; margin-top: 15px; display: inline-block;">View Milestone</a> -->
+            <!-- FIRST YEAR - REFLECTION -->
+            <div class="year-block year-reflection">
+                <h3 class="year-subtitle">A Journey to Remember</h3>
+                <div class="reflection-container">
+                    <div class="reflection-item">
+                        <img src="202A.png" alt="Reflection" class="reflection-image">
+                        <div class="reflection-overlay">
+                            <div class="reflection-text">
+                                <p>
+                                    This final reflection represents my journey as a Computer Engineering student taking the course of Object-Oriented Programming.
+                                    Throughout this journey, I experienced hardships, mistakes, brainstorming sessions, fun moments, and meaningful memories with
+                                    my classmates and friends. Each experience became an important part of my growth, shaping who I am today and who I will become
+                                    in the future as a professional.
+                                    <br><br>
+                                    This course guided me little by little toward becoming a more knowledgeable and capable individual in my chosen field. There
+                                    were many challenges along the way, but I was able to continue because of the people who supported, helped, and guided me
+                                    throughout the semester. I am also deeply thankful to my professor for her patience, dedication, and guidance in teaching us.
+                                    <br><br>
+                                    This journey is a result of my dedication and willingness to learn. Although I know that I have not yet reached the best
+                                    version of myself and still have many things to learn in this course, I believe in my abilities and trust that I will succeed
+                                    someday. More than just a course subject, this experience became a bridge that gave me lessons, skills, and memories that
+                                    I will carry for a lifetime.
+                                    <br><br>
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Reflection Section -->
-         <!-- Contact Section -->
-<section id="reflection">
-    <h2>A Journey to Remember</h2>
-    <div class="reflection-container">
-        <div class="reflection-item">
-            <img src="202A.png" alt="Reflection" class="reflection-image">
-            <div class="reflection-overlay">
-                <div class="reflection-text">
-                    <p>
-                        This final reflection represents my journey as a Computer Engineering student taking the course of Object-Oriented Programming. 
-                        Throughout this journey, I experienced hardships, mistakes, brainstorming sessions, fun moments, and meaningful memories with 
-                        my classmates and friends. Each experience became an important part of my growth, shaping who I am today and who I will become 
-                        in the future as a professional.
-                        <br><br>
-                        This course guided me little by little toward becoming a more knowledgeable and capable individual in my chosen field. There 
-                        were many challenges along the way, but I was able to continue because of the people who supported, helped, and guided me 
-                        throughout the semester. I am also deeply thankful to my professor for her patience, dedication, and guidance in teaching us.
-                        <br><br>
-                        This journey is a result of my dedication and willingness to learn. Although I know that I have not yet reached the best 
-                        version of myself and still have many things to learn in this course, I believe in my abilities and trust that I will succeed 
-                        someday. More than just a  course subject, this experience became a bridge that gave me lessons, skills, and memories that 
-                        I will carry for a lifetime.
-                        <br><br>
-                    </p>
+<!-- ================= SECOND YEAR ================= -->
+        <section id="second-year">
+            <h2>Second Year</h2>
+
+            <!-- SECOND YEAR - MILESTONE -->
+            <div class="year-block">
+                <h3 class="year-subtitle">Learning Materials</h3>
+                <div class="milestone-grid">
+
+                    <div class="milestone-card">
+                        <img src="SECOND1.png" alt="Second Year Milestone 1" class="milestone-img" id="secondMilestone1"
+                        style="display: block; margin: 15px auto 0 auto; width: 90%; height: auto;">
+                        <div class="milestone-content">
+                                So many things happened to me in this course. I found friends, and through the help of the people around me, I was able to see my own achievements. Especially my professor, who did not just teach us the lessons, but taught us to truly understand our course.
+                                <br><br>
+                                There were moments when my mind felt overloaded, full of questions, especially when everything started to connect. But I still managed to listen carefully. I listed all the things I was confused about, and I taught them to myself one by one. It was hard to familiarize myself with everything at first, but I realized that with more time and more practice, I can eventually get there and learn how to get through it.
+                                <br><br>
+                                This milestone is all about trusting myself. Even though my exam score was enough, I know it was not my best yet, but I still have the courage to learn and to be better. A grade is just a grade. But with passion and courage within myself, I believe all the things I have been praying for will come true.
+                            </p>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
-    </div>
-</section>
 
+            <!-- SECOND YEAR - REFLECTION -->
+            <div class="year-block year-reflection">
+                <h3 class="year-subtitle">A Journey to Remember</h3>
+                <div class="reflection-container">
+                    <div class="reflection-item">
+                        <img src="302A.png" alt="Reflection" class="reflection-image">
+                        <div class="reflection-overlay">
+                            <div class="reflection-text">
+                                <p>
+                                    This second year is one of the biggest things that ever happened to me. I see myself shifting from a girl who was learning in baby steps to someone who is now walking slowly. Even though the progress is still in process, I can already see how far I've come since first year. This year has become my greatest learning as a second year student, especially in Advanced Programming. I see how I turned my fears into a shield that I will use in times of Storm. I see myself still exploring and loving the things I've done, making me more grateful for who I'm becoming.
+                                    <br><br>
+                                    To the people who chose to stay, support me, and love me even when I was hard to love, have become a part of my life. So many learnings made me realize how grateful I am for all the failures I've been through.
+                                    <br><br>
+                                    This second year is where I realized how important it is to be strong and have peace within yourself when life is crumbling. Building it step by step will actually show the result, that we still live on in the future.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
     <script>
         // Custom Cursor
-const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX - 10 + 'px';
-    cursor.style.top = e.clientY - 10 + 'px';
-});
-
-// Multiple floating elements - ALL IMAGES!
-function createHeart() {
-    const heart = document.createElement('div');
-    heart.className = 'heart';
-    heart.innerHTML = '<img src="miffy.png" style="width: 70px; height: 70px;">';
-    heart.style.left = Math.random() * 100 + 'vw';
-    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
-    document.getElementById('hearts').appendChild(heart);
-    setTimeout(() => heart.remove(), 7000);
-}
-
-function createStar() {
-    const star = document.createElement('div');
-    star.className = 'star';
-    star.innerHTML = '<img src="star.png" style="width: 35px; height: 35px;">'; // ⭐ IMAGE!
-    star.style.left = Math.random() * 100 + 'vw';
-    star.style.animationDuration = (Math.random() * 4 + 5) + 's';
-    document.getElementById('hearts').appendChild(star);
-    setTimeout(() => star.remove(), 9000);
-}
-
-function createBunny() {
-    const bunny = document.createElement('div');
-    bunny.className = 'bunny';
-    bunny.innerHTML = '<img src="bunny.png" style="width: 50px; height: 50px;">'; // 🐰 IMAGE!
-    bunny.style.left = Math.random() * 100 + 'vw';
-    bunny.style.animationDuration = (Math.random() * 2 + 3) + 's';
-    document.getElementById('hearts').appendChild(bunny);
-    setTimeout(() => bunny.remove(), 5000);
-}
-
-// Mouse trail - IMAGE VERSION!
-document.addEventListener('mousemove', (e) => {
-    if (Math.random() < 0.15) { // 15% chance for more fun!
-        const trail = document.createElement('div');
-        trail.className = 'mouse-heart';
-        trail.innerHTML = '<img src="flower.png" style="width: 30px; height: 30px;">'; // 💕 IMAGE!
-        trail.style.left = e.clientX + 'px';
-        trail.style.top = e.clientY + 'px';
-        document.body.appendChild(trail);
-        setTimeout(() => trail.remove(), 2000);
-    }
-});
-
-// Generate everything!
-setInterval(createHeart, 300);
-setInterval(createStar, 800);
-setInterval(createSparkle, 500);
-setInterval(createBunny, 2000);
-
-// Rest of your code (navigation, etc.) stays the same...
-
-        // Navigation
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+        });
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '<img src="miffy.png" style="width: 70px; height: 70px;">';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        function createStar() {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.innerHTML = '<img src="star.png" style="width: 35px; height: 35px;">';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDuration = (Math.random() * 4 + 5) + 's';
+            document.getElementById('hearts').appendChild(star);
+            setTimeout(() => star.remove(), 9000);
+        }
+        function createBunny() {
+            const bunny = document.createElement('div');
+            bunny.className = 'bunny';
+            bunny.innerHTML = '<img src="bunny.png" style="width: 50px; height: 50px;">';
+            bunny.style.left = Math.random() * 100 + 'vw';
+            bunny.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.getElementById('hearts').appendChild(bunny);
+            setTimeout(() => bunny.remove(), 5000);
+        }
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() < 0.15) {
+                const trail = document.createElement('div');
+                trail.className = 'mouse-heart';
+                trail.innerHTML = '<img src="flower.png" style="width: 30px; height: 30px;">';
+                trail.style.left = e.clientX + 'px';
+                trail.style.top = e.clientY + 'px';
+                document.body.appendChild(trail);
+                setTimeout(() => trail.remove(), 2000);
+            }
+        });
+        setInterval(createHeart, 300);
+        setInterval(createStar, 800);
+        setInterval(createSparkle, 500);
+        setInterval(createBunny, 2000);
         function showSection(sectionId) {
             document.querySelectorAll('section').forEach(section => {
                 section.classList.remove('active');
@@ -827,8 +800,6 @@ setInterval(createBunny, 2000);
             document.getElementById(sectionId).classList.add('active');
             event.target.classList.add('active');
         }
-
-        // Project links
         document.querySelectorAll('.project-card a').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
